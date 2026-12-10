@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tinkering · Jeff Lin</title>
+<meta name="description" content="Jeff Lin: projects still in progress, and things to try next.">
+<script>/* dark mode, picked by typing "dark" on the home page */
+try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'; }catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
+<link rel="stylesheet" href="../terminal.css">
+</head>
+<body>
+<header>
+  <span>Tinkering</span>
+  <a class="x" href="../" aria-label="Close and go back to the home page"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</header>
+<main>
+  <h1 class="sr">Tinkering</h1>
+  <!-- To add an idea, copy one <li> line above the typing line. Numbers fill in by themselves. -->
+  <ol id="notes">
+    <li><b>Toilio</b> an interactive toilet finding app</li>
+    <li><b>No name yet</b> an app that gets your friends to tell you to stop doom scrolling</li>
+    <li class="type" contenteditable="true" role="textbox" aria-label="Type a note. It is not saved." spellcheck="false"></li>
+  </ol>
+</main>
+<footer><span>~/tinkering</span><span id="pos" aria-hidden="true"></span></footer>
+<script>
+(function(){
+  // The last line is a scratch line: visitors can type on it, nothing is saved or sent.
+  var ol=document.getElementById('notes'), pos=document.getElementById('pos');
+  function last(){ return ol.lastElementChild; }
+  function caret(el,end){ el.focus(); var r=document.createRange(), s=getSelection(); r.selectNodeContents(el); r.collapse(!end); s.removeAllRanges(); s.addRange(r); }
+  function status(){
+    var el=document.activeElement, s=getSelection(), col;
+    if(!el||!el.classList.contains('type'))el=last();
+    col=el.textContent.length;
+    if(document.activeElement===el&&s.rangeCount){ var r=s.getRangeAt(0).cloneRange(); r.setStart(el,0); col=r.toString().length; }
+    pos.textContent='Ln '+([].indexOf.call(ol.children,el)+1)+', Col '+(col+1);
+  }
+  ol.addEventListener('keydown',function(e){
+    var el=e.target; if(!el.classList.contains('type')||e.isComposing)return;
+    if(e.key==='Enter'){ e.preventDefault(); if(!el.textContent)return;
+      var n=el.cloneNode(false); el.after(n); caret(n); n.scrollIntoView({block:'nearest'}); }
+    else if(e.key==='Backspace'&&!el.textContent&&el.previousElementSibling.classList.contains('type')){
+      e.preventDefault(); var p=el.previousElementSibling; el.remove(); caret(p,true); }
+  });
+  ol.addEventListener('paste',function(e){ e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s+/g,' ')); });
+  ol.addEventListener('input',function(e){ if(!e.target.textContent)e.target.textContent=''; status(); });
+  // click empty paper, or just start typing, and it lands on the last line
+  document.addEventListener('click',function(e){ if(!e.target.closest('header,footer,li')&&!String(getSelection()))caret(last(),true); });
+  document.addEventListener('keydown',function(e){ if(e.key.length===1&&e.key!==' '&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.activeElement.classList.contains('type'))caret(last(),true); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!e.isComposing)location.href='../'; });
+  document.addEventListener('selectionchange',status);
+  status();
+})();
+</script>
+</body>
+</html>
