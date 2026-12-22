@@ -7,24 +7,27 @@
 <meta name="description" content="Jeff Lin: a bioinformatician who designs and builds products. Portfolio, about and tinkering.">
 <script>/* the portfolio used to live here: keep old links such as /#phrased working */
 if(/^#(phrased|notie|wornly|brachy|about)$/.test(location.hash))location.replace('portfolio.html'+location.hash);</script>
-<script>/* dark mode, picked by typing "dark" on the home page */
-try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'; }catch(e){}</script>
+<script>/* the amber screen is the default; typing "light" switches to white */
+var t='dark'; try{ if(localStorage.getItem('theme')==='light')t='light'; }catch(e){} document.documentElement.dataset.theme=t;</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
 <link rel="stylesheet" href="terminal.css">
 </head>
-<body>
+<body class="booting">
+<div class="crt" aria-hidden="true"><i class="rim"></i><span class="plate">jeff lin<b>JL-26</b></span><i class="led"></i></div><div class="glass" aria-hidden="true"></div>
+<div class="screen" id="screen">
 <header><span>Jeff Lin</span></header>
 <main>
   <h1 class="sr">Jeff Lin</h1>
+  <pre id="boot" aria-hidden="true"></pre>
   <nav class="dir" aria-label="Main"><ol>
     <li><a href="portfolio.html" data-name="portfolio"><b>Portfolio</b> case studies and photography</a></li>
     <li><a href="portfolio.html#about" data-name="about"><b>About</b> more about me, myself and I</a></li>
     <li><a href="tinkering/" data-name="tinkering"><b>Tinkering</b> things I'm still working on</a></li>
   </ol></nav>
   <div id="out" role="status"></div>
-  <div class="prompt"><span aria-hidden="true">&gt;&nbsp;</span><div class="type" id="cmd" contenteditable="true" role="textbox" aria-label="Type a number or a name, then press Enter" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></div></div>
+  <div class="prompt"><span class="ps1" aria-hidden="true">[guest@jeff ~]$ </span><div class="type" id="cmd" contenteditable="true" role="textbox" aria-label="Type a number or a name, then press Enter" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></div></div>
   <div class="desk">
   <button type="button" class="folder" id="noteOpen" aria-expanded="false" aria-controls="note">
     <svg viewBox="0 0 64 50" width="64" height="50" aria-hidden="true"><path d="M2 46V6a3 3 0 0 1 3-3h17l6 7h31a3 3 0 0 1 3 3v33a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" fill="#E9BE2E" stroke="#000" stroke-width="1.5"/><path d="M2 18h60v28a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" fill="#FFDF5E" stroke="#000" stroke-width="1.5"/></svg>
@@ -43,7 +46,7 @@ try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.
       <li class="touch"><span><kbd>×</kbd></span> brings you back here</li>
     </ul>
     <ul class="ps">
-      <li><span><kbd>dark</kbd></span> lights off (light for on)</li>
+      <li><span><kbd>light</kbd></span> lights on (dark for off)</li>
       <li><span><kbd>flowers</kbd></span> everybody needs some flowers in their life</li>
       <li><span><kbd>fireworks</kbd></span> and fireworks too</li>
     </ul>
@@ -51,11 +54,12 @@ try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.
   </div>
 </main>
 <footer><span>~</span><span id="pos" aria-hidden="true"></span></footer>
+</div>
 <script src="crayon.js"></script>
 <script>
 (function(){
   var cmd=document.getElementById('cmd'), out=document.getElementById('out'), pos=document.getElementById('pos'),
-      links=[].slice.call(document.querySelectorAll('.dir a'));
+      links=[].slice.call(document.querySelectorAll('.dir a')), PS1='[guest@jeff ~]$ ';
   function focusEnd(){ cmd.focus(); var r=document.createRange(), s=getSelection(); r.selectNodeContents(cmd); r.collapse(false); s.removeAllRanges(); s.addRange(r); }
   function status(){ var s=getSelection(), col=cmd.textContent.length;
     if(document.activeElement===cmd&&s.rangeCount){ var r=s.getRangeAt(0).cloneRange(); r.setStart(cmd,0); col=r.toString().length; }
@@ -67,12 +71,12 @@ try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.
     if(a){ location.href=a.href; return; }
     if(t==='dark'||t==='light'){
       document.documentElement.dataset.theme=t; try{ localStorage.setItem('theme',t); }catch(e){}
-      crayon.repaint(); out.textContent='> '+raw.trim(); cmd.textContent=''; focusEnd(); status(); return; }
+      crayon.repaint(); out.textContent=PS1+raw.trim(); cmd.textContent=''; focusEnd(); status(); return; }
     var fun={firework:'fireworks',fireworks:'fireworks',flower:'flowers',flowers:'flowers'}[t];
-    if(fun){ crayon[fun](); out.textContent='> '+raw.trim(); cmd.textContent='';
+    if(fun){ crayon[fun](); out.textContent=PS1+raw.trim(); cmd.textContent='';
       if(matchMedia('(pointer:coarse)').matches)cmd.blur(); else focusEnd(); // put the phone keyboard away so the show is visible
       status(); return; }
-    out.textContent='> '+raw.trim()+'\nnot found: '+raw.trim(); cmd.textContent=''; focusEnd(); status();
+    out.textContent=PS1+raw.trim()+'\nnot found: '+raw.trim(); cmd.textContent=''; focusEnd(); status();
   }
   cmd.addEventListener('keydown',function(e){ if(e.isComposing)return;
     if(e.key==='Enter'){ e.preventDefault(); run(cmd.textContent); } else if(e.key==='Escape')cmd.blur(); });
@@ -95,7 +99,33 @@ try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.
   document.getElementById('noteClose').addEventListener('click',function(){ show(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!note.hidden)show(false); });
   window.addEventListener('pageshow',function(){ cmd.textContent=''; status(); });
+
+  // the login lines: typed out on the first visit of a session, shown at once after that; any key or tap skips
+  (function(){
+    var pre=document.getElementById('boot'), D=new Date(),
+        when=D.toDateString().slice(0,10)+' '+D.toTimeString().slice(0,8),
+        steps=[['jeff login: ',0],['guest',1],['\nPassword:',0],['',2],['\nLast login: '+when+' on ttys000',0],['\n'+PS1,0],['ls',1]],
+        done=false, timer;
+    function finish(){ if(done)return; done=true; clearTimeout(timer);
+      pre.textContent=steps.map(function(x){ return x[0]; }).join('');
+      document.body.classList.remove('booting'); try{ sessionStorage.setItem('booted','1'); }catch(e){}
+      removeEventListener('keydown',finish,true); removeEventListener('pointerdown',finish,true);
+      if(!matchMedia('(pointer:coarse)').matches)focusEnd(); }
+    var seen=false; try{ seen=sessionStorage.getItem('booted'); }catch(e){}
+    if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){ finish(); return; }
+    addEventListener('keydown',finish,true); addEventListener('pointerdown',finish,true);
+    var i=0, j=0;
+    (function tick(){
+      if(done)return; if(i>=steps.length){ timer=setTimeout(finish,260); return; }
+      var s=steps[i];
+      if(s[1]===2){ i++; timer=setTimeout(tick,520); return; }        // the pause while the password goes in
+      if(s[1]===0){ pre.textContent+=s[0]; i++; timer=setTimeout(tick,180); return; }
+      pre.textContent+=s[0][j++];                                       // typed a letter at a time
+      if(j>=s[0].length){ j=0; i++; timer=setTimeout(tick,260); } else timer=setTimeout(tick,70+Math.random()*60);
+    })();
+  })();
 })();
 </script>
+<script src="monitor.js"></script>
 </body>
 </html>

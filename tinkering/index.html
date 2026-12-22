@@ -6,13 +6,16 @@
 <title>Tinkering · Jeff Lin</title>
 <meta name="description" content="Jeff Lin: projects still in progress, and things to try next.">
 <script>/* dark mode, picked by typing "dark" on the home page */
-try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'; }catch(e){}</script>
+var t='dark'; try{ if(localStorage.getItem('theme')==='light')t='light'; }catch(e){} document.documentElement.dataset.theme=t;</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="monitor-src" content="../assets/home/vt220.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
 <link rel="stylesheet" href="../terminal.css">
 </head>
 <body>
+<div class="crt" aria-hidden="true"><i class="rim"></i><span class="plate">jeff lin<b>JL-26</b></span><i class="led"></i></div><div class="glass" aria-hidden="true"></div>
+<div class="screen" id="screen">
 <header>
   <span>Tinkering</span>
   <a class="x" href="../" aria-label="Close and go back to the home page"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
@@ -27,6 +30,7 @@ try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.
   </ol>
 </main>
 <footer><span>~/tinkering</span><span id="pos" aria-hidden="true"></span></footer>
+</div>
 <script>
 (function(){
   // The last line is a scratch line: visitors can type on it, nothing is saved or sent.
@@ -57,5 +61,6 @@ try{ if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.
   status();
 })();
 </script>
+<script src="../monitor.js"></script>
 </body>
 </html>

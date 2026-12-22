@@ -68,3 +68,99 @@ footer{position:fixed;z-index:6;left:0;right:0;bottom:0;height:calc(var(--bar) +
 @media (max-width:700px),(max-height:520px){.desk{width:auto;position:relative;left:auto;top:auto;transform:none;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;margin-top:44px}.note{max-width:calc(100% - 14px)}}
 @keyframes unfold{from{opacity:0;transform:scale(.3) rotate(-5deg)}}
 @media (prefers-reduced-motion:reduce){.note{animation:none}.folder svg{transition:none}}
+
+/* CRT: amber phosphor on a blue-grey screen. The default look; "light" switches to white */
+:root[data-theme="dark"]{--paper:#2C3440;--ink:#FFB52E;--glow:0 0 1px rgba(255,190,80,.9),0 0 6px rgba(255,170,40,.45),0 0 14px rgba(255,150,30,.18)}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse 120% 100% at 50% 45%,#46505D 0%,#343C49 45%,#232933 80%,#171B22 100%) fixed;text-shadow:var(--glow)}
+:root[data-theme="dark"] header,:root[data-theme="dark"] footer{background:transparent;border-color:transparent}
+:root[data-theme="dark"] .dir a:hover,:root[data-theme="dark"] .dir a:focus-visible,:root[data-theme="dark"] .folder:hover span,:root[data-theme="dark"] .folder:focus-visible span,:root[data-theme="dark"] .x:hover,:root[data-theme="dark"] .x:focus-visible{text-shadow:none;box-shadow:0 0 12px rgba(255,170,40,.45)}
+:root[data-theme="dark"] .note{text-shadow:none}
+:root[data-theme="dark"] .type:last-child::after{box-shadow:var(--glow)}
+/* the monitor. .crt is the beige case with a rounded hole cut out of it (a mask), so its plastic
+   can carry light and texture; .rim is the sloped recess around the glass; .glass sits over the
+   screen with the scanlines, the curve and a reflection. All of it is drawn above the page and
+   never takes a click */
+.crt{display:none}
+:root[data-theme="dark"]{--bzT:42px;--bz:52px;--chin:104px;--case:#E2D9C4}
+:root[data-theme="dark"] .crt{display:block}
+.crt,.glass{position:fixed;pointer-events:none}
+.crt{inset:0;z-index:8;padding:var(--bzT) var(--bz) var(--chin);
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,255,255,.35),transparent 70%),
+    linear-gradient(to bottom,#EDE6D4 0%,#E4DBC6 30%,#DAD0B9 75%,#CCC1A8 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(80,66,40,.18),inset 0 -40px 60px -40px rgba(60,48,28,.28);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='34' ry='30'/%3E%3C/svg%3E") content-box no-repeat,linear-gradient(#000 0 0);-webkit-mask-size:100% 100%,auto;-webkit-mask-composite:xor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='34' ry='30'/%3E%3C/svg%3E") content-box no-repeat,linear-gradient(#000 0 0);mask-size:100% 100%,auto;mask-composite:exclude}
+.crt::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:multiply}
+.crt .rim{position:absolute;top:calc(var(--bzT) - 16px);left:calc(var(--bz) - 16px);right:calc(var(--bz) - 16px);bottom:calc(var(--chin) - 16px);border-radius:46px/42px;
+  background:linear-gradient(to bottom,#A99E86 0%,#C2B79F 22%,#D2C8B1 70%,#E3DAC6 100%);
+  box-shadow:0 -1px 0 rgba(90,76,50,.35),0 1px 0 rgba(255,255,255,.8),inset 0 6px 10px rgba(60,48,28,.35),inset 0 -2px 3px rgba(255,255,255,.55)}
+.crt .rim::after{content:"";position:absolute;inset:16px;border-radius:34px/30px;box-shadow:0 0 0 3px #1A1D22,0 0 0 5px rgba(0,0,0,.35)}
+/* the chin: a brushed name plate on the left and a green power light set into the plastic on the right */
+.crt .plate{position:absolute;left:calc(var(--bz) + 4px);bottom:calc(var(--chin) / 2 - 17px);height:34px;display:flex;align-items:center;gap:14px;padding:0 16px;border-radius:5px;
+  font:700 15px/1 "Courier Prime",ui-monospace,monospace;letter-spacing:.34em;color:#3A362F;text-shadow:0 1px 0 rgba(255,255,255,.65),0 -1px 0 rgba(0,0,0,.15);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.03) 1px 3px),linear-gradient(to bottom,#E9E7E1,#C9C5BB 55%,#B3AEA2);
+  box-shadow:0 0 0 1px rgba(70,62,46,.45),0 2px 0 rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 2px rgba(0,0,0,.18)}
+.crt .plate b{font-weight:400;letter-spacing:.08em;font-size:22px;color:#3A362F;border-left:1px solid rgba(0,0,0,.18);padding-left:14px;box-shadow:-1px 0 0 rgba(255,255,255,.5)}
+.crt .led{position:absolute;right:calc(var(--bz) + 34px);bottom:calc(var(--chin) / 2 - 8px);width:34px;height:16px;border-radius:5px;background:#2A2E26;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(70,60,40,.3)}
+.crt .led::after{content:"";position:absolute;inset:3px 4px;border-radius:3px;background:linear-gradient(to bottom,#C8FFB8,#58E05F 45%,#22B243);
+  box-shadow:0 0 6px 1px rgba(80,230,100,.8),0 0 18px 4px rgba(80,230,100,.35)}
+.glass{z-index:7;top:var(--bzT);left:var(--bz);right:var(--bz);bottom:var(--chin);border-radius:34px/30px;display:none;
+  background:radial-gradient(ellipse 70% 45% at 28% 12%,rgba(255,255,255,.07),transparent 70%),
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.035) 46%,transparent 62%),
+    repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 80px 24px rgba(6,8,12,.75),inset 0 0 14px 4px rgba(0,0,0,.6)}
+:root[data-theme="dark"] .glass{display:block}
+@media (max-width:600px){
+  :root[data-theme="dark"]{--bzT:16px;--bz:14px;--chin:60px}
+  .crt{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='22' ry='18'/%3E%3C/svg%3E"),linear-gradient(#000 0 0);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='22' ry='18'/%3E%3C/svg%3E"),linear-gradient(#000 0 0)}
+  .crt .rim{top:calc(var(--bzT) - 9px);left:calc(var(--bz) - 9px);right:calc(var(--bz) - 9px);bottom:calc(var(--chin) - 9px);border-radius:28px/24px}
+  .crt .rim::after{inset:9px;border-radius:22px/18px}
+  .glass{border-radius:22px/18px}
+  .crt .plate{height:26px;bottom:calc(var(--chin) / 2 - 13px);font-size:11px;padding:0 10px;gap:9px}
+  .crt .plate b{font-size:15px;padding-left:9px}
+  .crt .led{right:calc(var(--bz) + 14px);width:26px;height:12px;bottom:calc(var(--chin) / 2 - 6px)}
+}
+:root[data-theme="dark"] body{background-color:#2C3440}
+:root[data-theme="dark"] header{top:var(--bzT);left:var(--bz);right:var(--bz)}
+:root[data-theme="dark"] footer{bottom:var(--chin);left:var(--bz);right:var(--bz)}
+:root[data-theme="dark"] main{padding:calc(var(--bzT) + 82px) calc(var(--bz) + 28px) calc(var(--chin) + var(--bar) + 60px)}
+:root[data-theme="dark"] header,:root[data-theme="dark"] footer{padding-inline:28px}
+@media (max-width:600px){
+    :root[data-theme="dark"] main{padding-inline:calc(var(--bz) + 18px)}
+  :root[data-theme="dark"] header,:root[data-theme="dark"] footer{padding-inline:20px}
+}
+@media (min-width:701px) and (min-height:521px){:root[data-theme="dark"] .desk{left:calc(var(--bz) + (100% - 2 * var(--bz)) * .666)}}
+
+/* the login lines that type themselves out on the home page */
+#boot{margin:0 0 1.1em;white-space:pre-wrap;font:inherit;max-width:52ch}
+.booting .dir,.booting .prompt,.booting .desk{visibility:hidden}
+.prompt .ps1{white-space:pre}
+
+/* the photo: a real terminal with the live screen laid onto its glass (monitor.js) */
+.photo,.credit{display:none}
+:root[data-frame="photo"]{--bzT:0px;--bz:0px;--chin:0px}
+:root[data-frame="photo"] body{background:#D6D3CE;overflow:hidden}
+:root[data-frame="photo"] .crt,:root[data-frame="photo"] .glass{display:none}
+:root[data-frame="photo"] .photo{display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+:root[data-frame="photo"] .photo img{position:absolute;max-width:none;display:block}
+:root[data-frame="photo"] .screen{position:fixed;left:0;top:0;width:640px;height:420px;transform-origin:0 0;z-index:2;overflow:hidden;border-radius:30px/26px;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(44,52,64,.55),rgba(16,19,25,.7))}
+:root[data-frame="photo"] .screen::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 60% 40% at 30% 14%,rgba(255,255,255,.06),transparent 70%),repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 40px 10px rgba(6,8,12,.6)}
+:root[data-frame="photo"] header{height:40px;padding-inline:26px}
+:root[data-frame="photo"] footer{padding-inline:26px}
+:root[data-frame="photo"] main{position:absolute;inset:0;overflow:auto;padding:56px 26px calc(var(--bar) + 16px);scrollbar-width:none}
+:root[data-frame="photo"] main::-webkit-scrollbar{display:none}
+:root[data-frame="photo"] .desk{position:fixed;transform:none;z-index:5;margin:0;display:block;width:max-content}
+:root[data-frame="photo"] .credit{display:block;position:fixed;right:10px;bottom:8px;z-index:6;font-size:10px;line-height:1.4;color:#3A362F;text-shadow:none;background:rgba(255,255,255,.65);padding:1px 6px}
+:root[data-frame="photo"] .credit:hover{text-decoration:underline}
+/* on the photo, the folder becomes a real sticky note stuck to the case */
+:root[data-frame="photo"] .folder{padding:0;transform:rotate(6deg)}
+:root[data-frame="photo"] .folder svg{display:none}
+:root[data-frame="photo"] .folder span{display:block;width:86px;height:78px;padding:14px 10px;background:#FFDF5E;color:#1D1A16;text-shadow:none;font-size:12px;line-height:1.35;text-align:left;
+  box-shadow:0 1px 1px rgba(0,0,0,.18),2px 8px 12px -6px rgba(0,0,0,.45);background-image:linear-gradient(to bottom,rgba(0,0,0,.06),transparent 22%)}
+:root[data-frame="photo"] .folder:hover span,:root[data-frame="photo"] .folder:focus-visible span{background-color:#FFE77F;color:#1D1A16;box-shadow:0 1px 1px rgba(0,0,0,.18),3px 12px 16px -6px rgba(0,0,0,.5)}
+:root[data-frame="photo"] .folder:hover svg{transform:none}
+:root[data-frame="photo"] .note{position:absolute;top:-24px;right:-30px;left:auto;width:360px;max-width:none;text-shadow:none}
