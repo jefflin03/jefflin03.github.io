@@ -354,7 +354,7 @@ body.sg-live[data-g="original"] .bg-grain{opacity:.42}
 .fr.shot{display:block;flex:none;aspect-ratio:auto;height:0;padding:0 0 204%;box-sizing:content-box}
 @media (max-width:460px){.fr.shot{padding:0;height:530px}}
 #c-frames .frames+.note{margin-top:32px}
-.fr.shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top}
+.fr.shot img,.fr.shot video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top}
 .fr .t{font-family:"Sora",var(--display);font-weight:600;font-size:12px;margin-bottom:2px}
 .fr .ln{height:8px;border-radius:4px;background:#EEE9E6}.fr .ln.s{width:60%}
 .fr .tile{border:1px solid #EEE4DF;border-radius:10px;padding:7px 8px;display:flex;align-items:center;gap:6px}
@@ -470,8 +470,8 @@ body.sg-live[data-g="original"] .bg-grain{opacity:.42}
 .cpage .phx-btn.ghost{background:transparent;color:#1A0905}
 .cpage .phx-btn.ghost:hover{background:#1A0905;color:#fff}
 .cpage .phx-btn:focus-visible{outline:2px solid #B02C0E;outline-offset:3px}
-.cpage .phx-phone{margin:0;justify-self:center;width:min(100%,calc((100vh - 220px) * .5714));min-width:220px;border-radius:clamp(24px,3vw,36px);overflow:hidden;border:1.5px solid #1A0905;background:#111;box-shadow:0 2px 4px rgba(26,9,5,.08),0 30px 60px -20px rgba(26,9,5,.45)}
-.cpage .phx-phone video{display:block;width:100%;height:auto;aspect-ratio:576/1008;object-fit:cover}
+.cpage .phx-phone{margin:0;justify-self:center;width:min(100%,calc((100vh - 220px) * .5625));min-width:220px;border-radius:clamp(24px,3vw,36px);overflow:hidden;border:1.5px solid #1A0905;background:#111;box-shadow:0 2px 4px rgba(26,9,5,.08),0 30px 60px -20px rgba(26,9,5,.45)}
+.cpage .phx-phone video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 #pPage .cnav{background:#FAF7F4}
 @media (max-width:940px){.cpage .phx{grid-template-columns:1fr;min-height:0}.cpage .phx-phone{justify-self:start;width:min(100%,300px)}.cpage .phx-btn{width:100%;justify-content:center}}
 #nPage .phx{background:#F7F6FC;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
@@ -2209,7 +2209,7 @@ body.about-open .x:hover,body.about-open .x:focus-visible{background:#1D1A16;col
         <p class="phx-tag">A floating bubble that reads the chat on your screen and drafts replies <em>in your own voice</em>.</p>
         <p class="phx-fact">An Android app I designed and built alone in one month, in Kotlin with the Claude API. It is my first app, and it is live on Google Play.</p>
       </div>
-      <figure class="phx-phone"><video id="phxDemo" poster="assets/phrased/demo.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording: a vague work message arrives, the bubble is tapped, Phrased names the situation and offers replies, and one is sent"><source src="assets/phrased/demo.mp4" type="video/mp4"></video></figure>
+      <figure class="phx-phone"><video id="phxDemo" poster="assets/phrased/promo.jpg" muted loop playsinline preload="metadata" aria-label="Phrased promo video: a text from a friend arrives, the bubble is tapped, four replies appear, the register switches to professional, a draft is typed and shortened, then copied and sent, with captions"><source src="assets/phrased/promo.mp4" type="video/mp4"></video></figure>
     </header>
 
     <section class="csec" id="c-problem">
@@ -2331,42 +2331,41 @@ body.about-open .x:hover,body.about-open .x:focus-visible{background:#1D1A16;col
     <section class="csec" id="c-frames">
       <h2><span class="num">04</span>The design of each frame</h2>
       <div class="stage side">
-        <div class="shots one"><figure class="fshot"><div class="fr shot"><img src="assets/phrased/welcome.jpg" alt="Phrased welcome screen: So we built Phrased. One sidekick, every room, with four example situations" loading="lazy"></div><figcaption>So we built Phrased</figcaption></figure></div>
+        <div class="shots one"><figure class="fshot"><div class="fr shot"><img src="assets/phrased/landing.jpg" alt="Phrased first screen: Replies that sound like you, with a sample text from Maya and three replies to tap" loading="lazy"></div><figcaption>The first screen is a working example</figcaption></figure></div>
         <div class="stage-copy">
           <p class="k">01 · Onboarding</p>
-          <h3>Start with what the user already feels</h3>
-          <p>The first time someone signs in, the app does not open with features. It opens with texting difficulties they are likely to face in daily life, so they recognise themselves before anything is explained.</p>
-          <p>Only then does it reach this frame: "So we built Phrased." By that point the product reads as an answer to something the user has just nodded along to, not as a pitch. The four cards (a Hinge match, a Slack message from the boss, a group chat, a text from mom) show how wide the help reaches.</p>
+          <h3>Show it working before explaining anything</h3>
+          <p>The first version opened with the problem: a run of screens about how hard texting can be, ending on "So we built Phrased." Someone who has just downloaded the app already knows why they are there, so I removed those pages.</p>
+          <p>The first screen is now the product itself. A text from Maya sits on the page with three replies under it, and tapping one sends it. The headline, "Replies that sound like you", says what the app does without mentioning stress, so it reads as a general texting helper. The whole onboarding went from fourteen screens to seven.</p>
         </div>
       </div>
 
       <div class="stage">
         <div class="stage-copy">
           <p class="k">02 · The quiz</p>
-          <h3>Personalisation: an attempt to keep the user attracted</h3>
-          <p>A user who sees the app learning about them has a reason to stay, so I made personalisation the first thing they do. The quiz shows eight everyday scenarios, each with four replies, and the user picks the one they would send, because most people cannot describe their own texting style but can spot it. Halfway through, "Your vibe is taking shape" shows what the app has noticed so far, which gives the user a break and a reason to finish the last four.</p>
+          <h3>Personalisation, in three questions instead of eight</h3>
+          <p>A user who sees the app learning about them has a reason to stay, so personalisation is still the first thing they do. The quiz used to be eight scenarios with a break halfway. It is now three questions, each answered with one tap, because most people cannot describe their own texting style but can spot it. A mix of four traits (warm, funny, direct, chill) fills in under the question as they answer, so the result is something they watched build. Right after, they try it on a sample chat and switch between Casual and At work to see the same voice in both.</p>
         </div>
         <div class="shots">
-          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/quizintro.jpg" alt="Quiz intro screen: What's your texting style? Eight quick scenarios, no wrong answers" loading="lazy"></div><figcaption>The quiz is framed as finding out about yourself</figcaption></figure>
-          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/quiz.jpg" alt="Quiz screen: a sample chat and four possible replies under the question Which reply is most like you?" loading="lazy"></div><figcaption>One of eight scenarios, four replies to choose from</figcaption></figure>
-          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/vibe.jpg" alt="Mid-quiz screen: Your vibe is taking shape, with the tags Warm, Witty, Casual and Direct" loading="lazy"></div><figcaption>The break, halfway through</figcaption></figure>
-          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/myvibe.jpg" alt="My Vibe screen: The Warm Connector, with warmth, humor, directness and chill percentages" loading="lazy"></div><figcaption>The result, as a texting archetype</figcaption></figure>
+          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/quiz1.jpg" alt="Quiz screen: question 1 of 3, A friend cancels last minute, with four replies and an empty trait mix" loading="lazy"></div><figcaption>Three questions, one tap each</figcaption></figure>
+          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/quiz3.jpg" alt="Quiz screen: question 3 of 3, with the Warm and Funny bars partly filled" loading="lazy"></div><figcaption>The mix builds as you answer</figcaption></figure>
+          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/result.jpg" alt="Result screen: Your style, The Hype Friend, with the trait mix below" loading="lazy"></div><figcaption>The result, as a texting style</figcaption></figure>
+          <figure class="fshot"><div class="fr shot"><img src="assets/phrased/tryit.jpg" alt="Try it on a chat screen: a text from Maya with Casual, Warm and Witty replies and a Casual or At work switch" loading="lazy"></div><figcaption>Trying it on a sample chat</figcaption></figure>
         </div>
       </div>
 
       <div class="stage side">
         <div class="shots one">
           <figure class="fshot"><div class="fr shot seq" id="voiceSeq">
-            <img class="on" src="assets/phrased/upload.jpg" alt="Voice setup screen: Drop in some chats, with With friends and At work tabs and three privacy points" loading="lazy">
-            <img src="assets/phrased/reading.jpg" alt="Loading screen: Reading your style" loading="lazy">
-            <img src="assets/phrased/voice.jpg" alt="Voice Profile screen: 35 percent accuracy, writing style tags, phrases you use, and sample texts" loading="lazy">
+            <img class="on" src="assets/phrased/upload.jpg" alt="Voice setup screen: Add a few chat screenshots, with a note on what it learns and where the screenshots go" loading="lazy">
+            <img src="assets/phrased/myvibe.jpg" alt="My Vibe screen: a preview line in your voice, a voice match meter, and writing style tags that can be removed" loading="lazy">
           </div></figure>
-          <ol class="seq-steps" id="voiceSteps"><li class="on"><button type="button">Drop in some chats</button></li><li><button type="button">Reading your style</button></li><li><button type="button">What it learned</button></li></ol>
+          <ol class="seq-steps" id="voiceSteps"><li class="on"><button type="button">Add a few chats</button></li><li><button type="button">What it learned</button></li></ol>
         </div>
         <div class="stage-copy">
           <p class="k">03 · Voice profile</p>
           <h3>An attempt at differentiation: pattern learning from text history</h3>
-          <p>Most reply tools write in one generic voice, so I used the user's own text history to set Phrased apart. The user uploads screenshots of their past chats, and only the patterns are extracted from the pictures: their writing style, the phrases they repeat, and sample lines, with friends and work kept apart. The result is shown openly with an accuracy meter that grows as they add more. Every part of the profile can be edited, so the user can fine-tune how their words come out of the app until the replies sound more like them.</p>
+          <p>Most reply tools write in one generic voice, so I used the user's own text history to set Phrased apart. The user uploads screenshots of their past chats, and only the patterns are extracted from the pictures: their writing style, the phrases they repeat, and sample lines, with casual and work kept apart. The result is shown openly on the My Vibe page, with a preview line in that voice and a voice-match meter that grows as they add more. Every part of the profile can be edited, so the user can fine-tune how their words come out of the app until the replies sound more like them.</p>
         </div>
       </div>
 
@@ -2376,25 +2375,26 @@ body.about-open .x:hover,body.about-open .x:focus-visible{background:#1D1A16;col
           <h3>One switch, inspired by VPN apps</h3>
           <p>The home page had to establish the vibe-texting feeling and the user goal in one glance: stress-free, and a service the user chooses to turn on or off.</p>
           <p>That led me to VPN apps. Their home screen is a single large button in the middle: tap to connect, tap to disconnect, and the state is always obvious. The pattern fits Phrased exactly, because Phrased is also something you switch on when you want it and off when you do not.</p>
-          <p>The switch is the main feature of the app, so it is the most obvious thing on the page. The bubble sits in the centre, "Bubble on" is spelled out above it, and everything else is kept below.</p>
+          <p>The switch is the main feature of the app, so it is the most obvious thing on the page. The bubble sits in the centre, "Bubble on" is spelled out above it, and everything else is kept below. When it is on, the coral fills the whole circle. When it is off, only the grey outline of the speech bubble is left, so the page itself looks off.</p>
         </div>
-        <div class="shots one"><figure class="fshot"><div class="fr shot"><img src="assets/phrased/home.jpg" alt="Phrased home screen: a large central bubble switch labelled Bubble on, floating on all messaging apps" loading="lazy"></div><figcaption>The switch is the page</figcaption></figure></div>
+        <div class="shots one"><figure class="fshot"><div class="fr shot"><video class="autov" src="assets/phrased/home.mp4" poster="assets/phrased/home.jpg" width="540" height="1102" muted loop playsinline preload="none" aria-label="Phrased home screen: the central bubble switch is tapped off, turning grey, then tapped on again, filling with coral"></video></div><figcaption>The switch is the page</figcaption></figure></div>
       </div>
 
       <div class="demo-row">
-        <div class="demo-phone"><video class="autov" src="assets/phrased/demo.mp4" poster="assets/phrased/demo.jpg" width="576" height="1008" muted loop playsinline preload="none" aria-label="Demo: a boss sends a vague message on Slack, the Phrased bubble is tapped, a professional reply is picked and sent, twice"></video></div>
+        <div class="demo-phone"><video class="autov" src="assets/phrased/demo.mp4" poster="assets/phrased/demo.jpg" width="576" height="1236" muted loop playsinline preload="none" aria-label="Demo: a friend texts about Friday, the Phrased bubble is tapped, four replies appear, the register is switched to professional, a draft is typed and shortened, then copied and sent"></video></div>
         <div class="demo-copy">
           <p class="k">05 · The bubble · How it works</p>
           <ol>
-            <li><b>The message arrives.</b><span>A first draft gets typed, then deleted.</span></li>
-            <li><b>Tap the bubble.</b><span>Phrased reads the thread and notes what it sees: a vague opener at work.</span></li>
-            <li><b>Pick a reply.</b><span>Each option previews with its tone, grounded or assertive, before you commit.</span></li>
-            <li><b>It lands in the chat.</b><span>The boss follows up, and the same three taps handle the next message.</span></li>
+            <li><b>The message arrives.</b><span>A friend asks if Friday is still on.</span></li>
+            <li><b>Tap the bubble.</b><span>Phrased reads the thread on screen and offers four replies in your voice.</span></li>
+            <li><b>Switch the register.</b><span>Casual or Professional, one tap, for a friend or a manager.</span></li>
+            <li><b>Or say what you mean.</b><span>Type the gist and get a draft, then ask for a change, such as "shorter". It only drafts replies; it is not a chatbot.</span></li>
+            <li><b>Copy, paste, send.</b><span>The reply goes out from your own keyboard.</span></li>
           </ol>
-          <p class="small">A simulated conversation, recorded from the Phrased demo player.</p>
+          <p class="small">Recorded from the app running in an Android emulator. The waits for replies are cut.</p>
         </div>
       </div>
-      <p class="note">All screens are the shipped app. The quiz intro, "Reading your style", the voice profile and the home page are direct screenshots; the others were photographed off the phone and straightened, so they show some glare and softness.</p>
+      <p class="note">All screens are the current build of the app, captured from an Android emulator. This redesign is newer than the version on Google Play.</p>
     </section>
 
     <section class="csec" id="c-engine">
@@ -2403,7 +2403,7 @@ body.about-open .x:hover,body.about-open .x:focus-visible{background:#1D1A16;col
         <div class="eng-col">
           <p class="k">Decision 1 · The quiz</p>
           <h3>Turn the quiz answers into a description of the voice</h3>
-          <p>I decided to score the eight answers on four traits (warmth, humor, directness and chill) instead of passing the raw answers to the model. A short trait summary is something the model can follow consistently, and it is also what the user sees as their archetype.</p>
+          <p>I decided to score the quiz answers on four traits (warmth, humor, directness and chill) instead of passing the raw answers to the model. A short trait summary is something the model can follow consistently, and it is also what the user sees as their style.</p>
           <p class="eng-to"><b>In the prompt:</b> a short written description of who is speaking, for example "mostly warm, relaxed, rarely blunt". It sets the default tone of all four replies.</p>
         </div>
         <div class="eng-col">
@@ -2497,11 +2497,11 @@ write 4 replies in this voice that fit this situation</code></pre>
 <section class="csec" id="c-next">
       <h2><span class="num">07</span>Weak points and what's next</h2>
       <div class="pillars">
-        <div class="wide nx-split"><div class="nx-t"><h3>The interface needs more texture</h3><p>The app works, but small moments still feel flat. I want to add secondary actions to confirmations, so a tap gives something back beyond a checkmark. The voice profile page is the first place I would do it: saving a change there should feel like it registered.</p></div>
-          <div class="nx-m"><video class="autov nx-vid" src="assets/phrased/confirm.mp4" poster="assets/phrased/confirm.jpg" width="1050" height="462" muted loop playsinline preload="none" aria-label="A Save button shown twice: before, it only changes to a checkmark; after, the checkmark comes with a small burst around the button"></video>
-          <p class="small" style="margin-top:8px">A reference for the kind of feedback I mean: the same Save button, with and without a secondary action.</p></div>
+        <div class="wide nx-split"><div class="nx-t"><h3>The interface needed more texture</h3><p>In the first version, small moments felt flat: a tap gave back a checkmark and nothing else. I started with the voice profile page. Saving a change there now turns the bar green, says "Saved to your voice" and offers Undo, so the tap gives something back and can be taken back.</p></div>
+          <div class="nx-m"><video class="autov nx-vid" src="assets/phrased/save.mp4" poster="assets/phrased/save.jpg" width="720" height="666" muted loop playsinline preload="none" aria-label="My Vibe page: a writing style tag is removed, Save is tapped, and the bar turns green with Saved to your voice and an Undo link"></video>
+          <p class="small" style="margin-top:8px">Removing a style tag and saving it, in the current build.</p></div>
         </div>
-        <div class="wide nx-cols"><h3>Engagement drops between download and regular use</h3><p>People download the app, but fewer keep using it after a while. Part of that is that I have not done any advertising. Part of it, I think, is the app itself, starting with the onboarding.</p><p>I am thinking of removing the first onboarding pages. Someone who downloaded the app already knows the problem that brought them there, so I do not need to reintroduce it to them.</p><p>There is also a positioning risk. Framing the app too closely around anxiety makes it read as an emotional support tool, not a general texting helper, and that narrows who would consider using it.</p></div>
+        <div class="wide nx-cols"><h3>Engagement drops between download and regular use</h3><p>People download the app, but fewer keep using it after a while. Part of that is that I have not done any advertising. Part of it, I think, is the app itself, starting with the onboarding.</p><p>So I removed the first onboarding pages. Someone who downloaded the app already knows the problem that brought them there, so I do not need to reintroduce it to them. The flow went from fourteen screens to seven and now opens on a working example.</p><p>I also changed the positioning. Framing the app too closely around anxiety made it read as an emotional support tool, not a general texting helper, and that narrowed who would consider using it. It now leads with "Replies that sound like you". I have not yet measured whether either change improves retention.</p></div>
 
         <div><h3>No history is remembered, so replies can miss context</h3><p>Phrased captures only the chat currently on screen and remembers nothing from before. That keeps it private, but it also means a reply can miss context: who this person is to you, what you promised last week, how the thread has been going. The fix is a summarisation step in the backend that keeps a short running profile per contact and per conversation, so replies fit the context, and so you do not lose track of what you were trying to say across a long exchange.</p></div>
         <div><h3>It should support more complex and niche situations</h3><p>Casual and Professional cover the common cases, but not situations that are more complex or niche. The solution I would build is a wider set of moods, chosen automatically from the context the app already reads instead of from a manual switch, so the same four replies adapt to the situation.</p></div>
@@ -3799,7 +3799,7 @@ function pick(s){var cur=stage.querySelector('img.on'),next=stage.querySelector(
 })();
 (function(){
   var seq=document.getElementById('voiceSeq'), steps=document.getElementById('voiceSteps'); if(!seq||!steps)return;
-  var ims=seq.querySelectorAll('img'), lis=steps.querySelectorAll('li'), i=0, t=null, D=[2600,1700,3600];
+  var ims=seq.querySelectorAll('img'), lis=steps.querySelectorAll('li'), i=0, t=null, D=[2800,3800];
   function show(k){ i=(k+ims.length)%ims.length; ims.forEach(function(m,j){m.classList.toggle('on',j===i);}); lis.forEach(function(l,j){l.classList.toggle('on',j===i);}); }
   function run(){ clearTimeout(t); t=setTimeout(function(){ show(i+1); run(); },D[i]); }
   lis.forEach(function(l,j){ l.querySelector('button').addEventListener('click',function(){ show(j); if(t)run(); }); });
