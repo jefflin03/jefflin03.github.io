@@ -7,8 +7,8 @@
 <meta name="description" content="Jeff Lin: a bioinformatician who designs and builds products. Portfolio, about and tinkering.">
 <script>/* the portfolio used to live here: keep old links such as /#phrased working */
 if(/^#(phrased|notie|wornly|brachy|about)$/.test(location.hash))location.replace('portfolio.html'+location.hash);</script>
-<script>/* the amber screen is the default; typing "light" switches to white */
-var t='dark'; try{ if(localStorage.getItem('theme')==='light')t='light'; }catch(e){} document.documentElement.dataset.theme=t;</script>
+<script>/* the amber screen is the only look; forget any choice saved by the old light/dark commands */
+document.documentElement.dataset.theme='dark'; try{ localStorage.removeItem('theme'); }catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
@@ -46,7 +46,6 @@ var t='dark'; try{ if(localStorage.getItem('theme')==='light')t='light'; }catch(
       <li class="touch"><span><kbd>×</kbd></span> brings you back here</li>
     </ul>
     <ul class="ps">
-      <li><span><kbd>light</kbd></span> lights on (dark for off)</li>
       <li><span><kbd>flowers</kbd></span> everybody needs some flowers in their life</li>
       <li><span><kbd>fireworks</kbd></span> and fireworks too</li>
     </ul>
@@ -69,9 +68,6 @@ var t='dark'; try{ if(localStorage.getItem('theme')==='light')t='light'; }catch(
     var a=n?links[n-1]:links.filter(function(l){ return l.dataset.name===name; })[0];
     if(!t)return;
     if(a){ location.href=a.href; return; }
-    if(t==='dark'||t==='light'){
-      document.documentElement.dataset.theme=t; try{ localStorage.setItem('theme',t); }catch(e){}
-      crayon.repaint(); out.textContent=PS1+raw.trim(); cmd.textContent=''; focusEnd(); status(); return; }
     var fun={firework:'fireworks',fireworks:'fireworks',flower:'flowers',flowers:'flowers'}[t];
     if(fun){ crayon[fun](); out.textContent=PS1+raw.trim(); cmd.textContent='';
       if(matchMedia('(pointer:coarse)').matches)cmd.blur(); else focusEnd(); // put the phone keyboard away so the show is visible

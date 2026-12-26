@@ -1,5 +1,5 @@
 /* The photo of a real terminal, with the live page placed on its glass.
-   Used on wide screens in the amber look; phones and the white look keep the drawn case.
+   Used in the amber look on anything wider than a phone; phones and the white look keep the drawn case.
    The photo was taken at a slight angle, so the screen is mapped onto the glass's four corners
    with a perspective transform rather than a plain rectangle. */
 (function(){
@@ -13,7 +13,7 @@
       W=640, H=420,
       photo, screen, desk, home;
 
-  function wanted(){ return root.dataset.theme==='dark'&&innerWidth>=900&&innerHeight>=560; }
+  function wanted(){ return root.dataset.theme==='dark'&&innerWidth>=600&&innerHeight>=460; }
 
   // the transform that takes a W x H box onto the four corners (a homography, as CSS matrix3d)
   function matrix(p){
